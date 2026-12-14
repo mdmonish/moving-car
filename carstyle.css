@@ -2,98 +2,127 @@
 	margin: 0;
 	padding: 0;
 }
-.hero{
+html, body{
+	height: 100%;
+	overflow: hidden;
+	background: #9fc3dc;
+}
+#scene{
+	display: block;
+	width: 100vw;
 	height: 100vh;
-	width: 100%;
-	background-image:url(sky.jpg);
-	background-size:cover;
-	background-position:center;
-	position: relative;
-	overflow-x:hidden;
 }
-.highway{
-	height: 200px;
-	width: 500%;
-	display: block;
-	background-image: url(road.jpg);
-	position: absolute;
-	bottom: 0;
-	left: 0;
-	right: 0;
-	z-index: 1;
-	background-repeat: repeat-x;
-	animation: highway 5s linear infinite;
-}
-@keyframes highway{
-	100%{
-		transform: translateX(-3400px);
-	}
-}
-.city{
-	height: 250px;
-	width: 500%;
-	background-image: url(city.png);
-	position: absolute;
-	bottom : 200px;
-	left: 0;
-	right: 0;
-	display: block;
-	z-index:1;
-	background-repeat: repeat-x;
-	animation: city 20s linear infinite;
-}
-@keyframes city{
-	100%{
-		transform:translateX(-1400px);
-	}
+.hud{
+	position: fixed;
+	left: 20px;
+	bottom: 18px;
+	padding: 6px 12px;
+	border-radius: 8px;
+	background: rgba(0,0,0,.45);
+	color: #fff;
+	font: 600 16px/1.2 system-ui, -apple-system, sans-serif;
+	letter-spacing: .5px;
 }
 
-.car{
-	width:400px;
-	left:50%;
-	bottom:100px;
-	transform: translateX(-50%);
-	position: absolute;
-	z-index: 2;
+/* music player, centred on screen */
+.player{
+	position: fixed;
+	left: 50%;
+	top: 40%;
+	transform: translate(-50%, -50%);
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	gap: 10px;
+	padding: 14px 22px 12px;
+	border-radius: 20px;
+	background: rgba(15,18,24,.45);
+	backdrop-filter: blur(10px);
+	-webkit-backdrop-filter: blur(10px);
+	box-shadow: 0 8px 30px rgba(0,0,0,.25);
+	color: #fff;
+	font-family: system-ui, -apple-system, sans-serif;
+	user-select: none;
 }
-.car img{
-	width: 100%;
-	animation: car 1s linear infinite;
+.player .song{
+	max-width: 260px;
+	font-size: 14px;
+	font-weight: 600;
+	white-space: nowrap;
+	overflow: hidden;
+	text-overflow: ellipsis;
 }
-@keyframes car{
-	100%{
-		transform: translateY(-5px);
-	}
-	50%{
-		transform: translateY(5px);
-	}
-	0%{
-		transform: translateY(-5px);
-	}
+.player .controls{
+	display: flex;
+	align-items: center;
+	gap: 16px;
 }
-.wheel{
-	left:50%;
-	bottom:178px;
-	transform: translateX(-50%);
-	position: absolute;
-	z-index: 2;
-	animation: wheel2 2s infinite;
+.player button{
+	width: 44px;
+	height: 44px;
+	border: none;
+	border-radius: 50%;
+	background: rgba(255,255,255,.15);
+	cursor: pointer;
+	display: grid;
+	place-items: center;
+	transition: background .15s, transform .1s;
 }
-.wheel img{
-	width: 72px;
-	height: 72px;
-	animation: wheel 1s linear infinite;
+.player button:hover{ background: rgba(255,255,255,.28); }
+.player button:active{ transform: scale(.93); }
+.player button svg{ width: 22px; height: 22px; fill: #fff; }
+.player button.play{ width: 58px; height: 58px; background: #e01420; }
+.player button.play:hover{ background: #ff2a36; }
+.player button.play svg{ width: 28px; height: 28px; }
+.player svg[hidden]{ display: none; }
+
+/* weather buttons, top-right */
+.weather{
+	position: fixed;
+	top: 16px;
+	right: 16px;
+	display: flex;
+	gap: 6px;
+	padding: 6px;
+	border-radius: 14px;
+	background: rgba(15,18,24,.4);
+	backdrop-filter: blur(8px);
+	-webkit-backdrop-filter: blur(8px);
 }
-@keyframes wheel{
-	100%{
-		transform: rotate(360deg);
-	}
+.weather button{
+	border: none;
+	border-radius: 10px;
+	padding: 7px 11px;
+	background: transparent;
+	color: #fff;
+	font: 600 13px system-ui, -apple-system, sans-serif;
+	cursor: pointer;
 }
-.back{
-	left: -165px;
-	position: absolute;
+.weather button:hover{ background: rgba(255,255,255,.15); }
+.weather button.on{ background: rgba(255,255,255,.28); }
+
+/* headlight dipper, bottom-right */
+.dipper{
+	position: fixed;
+	right: 20px;
+	bottom: 18px;
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	padding: 10px 16px;
+	border: none;
+	border-radius: 14px;
+	background: rgba(15,18,24,.5);
+	backdrop-filter: blur(8px);
+	-webkit-backdrop-filter: blur(8px);
+	color: #fff;
+	font: 600 14px system-ui, -apple-system, sans-serif;
+	cursor: pointer;
+	user-select: none;
+	touch-action: none;
+	transition: background .1s, box-shadow .1s;
 }
-.front{
-	left: 80px;
-	position: absolute;
-}
+.dipper svg{ width: 30px; height: 22px; fill: #cfd6de; stroke: #cfd6de; }
+.dipper:hover{ background: rgba(15,18,24,.65); }
+.dipper.on{ background: #1e5fd8; box-shadow: 0 0 18px rgba(120,180,255,.8); }
+.dipper.on svg{ fill: #fff; stroke: #fff; }
